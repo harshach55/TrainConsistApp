@@ -1,17 +1,6 @@
-import java.util.*;
+import java.util.regex.*;
 
 public class TrainConsistApp {
-
-    // Reusing Bogie class
-    static class Bogie {
-        String name;
-        int capacity;
-
-        Bogie(String name, int capacity) {
-            this.name = name;
-            this.capacity = capacity;
-        }
-    }
 
     public static void main(String[] args) {
 
@@ -19,31 +8,29 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC10 Header
-        System.out.println("\nUC10 - Count Total Seats in Train");
-        System.out.println("----------------------------------");
+        // UC11 Header
+        System.out.println("\nUC11 - Validate Train ID & Cargo Codes");
+        System.out.println("---------------------------------------");
 
-        // Create list
-        List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 56));
-        bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("Sleeper", 80));
+        // Sample inputs
+        String trainId = "TRN-1234";
+        String cargoCode = "PET-AB";
 
-        // Display bogies
-        System.out.println("\nBogies in Train:");
-        for (Bogie b : bogies) {
-            System.out.println(b.name + " -> " + b.capacity);
-        }
+        // Regex patterns
+        String trainPattern = "TRN-\\d{4}";
+        String cargoPattern = "PET-[A-Z]{2}";
 
-        // Calculate total using reduce
-        int totalSeats = bogies.stream()
-                .map(b -> b.capacity)
-                .reduce(0, Integer::sum);
+        // Validate Train ID
+        boolean isTrainValid = Pattern.matches(trainPattern, trainId);
 
-        // Display total
-        System.out.println("\nTotal Seating Capacity of Train: " + totalSeats);
+        // Validate Cargo Code
+        boolean isCargoValid = Pattern.matches(cargoPattern, cargoCode);
 
-        System.out.println("\nUC10 aggregation completed...");
+        // Output results
+        System.out.println("\nValidation Results:");
+        System.out.println("Train ID Valid: " + isTrainValid);
+        System.out.println("Cargo Code Valid: " + isCargoValid);
+
+        System.out.println("\nUC11 validation completed...");
     }
 }
