@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 public class TrainConsistApp {
 
     public static void main(String[] args) {
@@ -8,52 +6,28 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC19 Header
-        System.out.println("\nUC19 - Binary Search for Bogie ID");
-        System.out.println("----------------------------------");
+        // UC20 Header
+        System.out.println("\nUC20 - Exception Handling During Search");
+        System.out.println("----------------------------------------");
 
-        // Array of bogie IDs (unsorted initially)
-        String[] bogies = {"BG309", "BG101", "BG558", "BG205", "BG412"};
-
-        // Sort array (required for binary search)
-        Arrays.sort(bogies);
-
-        // Display sorted array
-        System.out.println("\nSorted Bogie IDs:");
-        for (String b : bogies) {
-            System.out.println(b);
-        }
+        // Empty array (simulate no bogies)
+        String[] bogies = {};
 
         // Search key
-        String key = "BG205";
+        String key = "BG101";
 
-        // Binary Search
-        int low = 0;
-        int high = bogies.length - 1;
-        boolean found = false;
-
-        while (low <= high) {
-            int mid = (low + high) / 2;
-
-            int result = key.compareTo(bogies[mid]);
-
-            if (result == 0) {
-                found = true;
-                break;
-            } else if (result > 0) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
+        try {
+            // Validation
+            if (bogies.length == 0) {
+                throw new IllegalStateException("No bogies available in train. Cannot perform search.");
             }
+
+            // (Search logic would go here — skipped since empty)
+
+        } catch (IllegalStateException e) {
+            System.out.println("Exception: " + e.getMessage());
         }
 
-        // Result
-        if (found) {
-            System.out.println("\nBogie " + key + " found using Binary Search.");
-        } else {
-            System.out.println("\nBogie " + key + " NOT found.");
-        }
-
-        System.out.println("\nUC19 search completed...");
+        System.out.println("\nUC20 execution completed...");
     }
 }
