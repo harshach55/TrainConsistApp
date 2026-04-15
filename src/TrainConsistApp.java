@@ -1,59 +1,41 @@
 public class TrainConsistApp {
 
-    // Custom Runtime Exception
-    static class CargoSafetyException extends RuntimeException {
-        public CargoSafetyException(String message) {
-            super(message);
-        }
-    }
-
-    // GoodsBogie class
-    static class GoodsBogie {
-        String shape;
-        String cargo;
-
-        GoodsBogie(String shape) {
-            this.shape = shape;
-        }
-    }
-
-    // Assignment method
-    static void assignCargo(GoodsBogie bogie, String cargo) {
-        try {
-            // Rule: Rectangular cannot carry Petroleum
-            if (bogie.shape.equals("Rectangular") && cargo.equals("Petroleum")) {
-                throw new CargoSafetyException("Unsafe cargo assignment!");
-            }
-
-            bogie.cargo = cargo;
-            System.out.println("Cargo assigned successfully -> " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("Cargo validation completed for " + bogie.shape + " bogie\n");
-        }
-    }
-
     public static void main(String[] args) {
 
         System.out.println("==================================");
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC15 Header
-        System.out.println("\nUC15 - Safe Cargo Assignment");
-        System.out.println("-----------------------------");
+        // UC16 Header
+        System.out.println("\nUC16 - Manual Sorting using Bubble Sort");
+        System.out.println("----------------------------------------");
 
-        // Valid case
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        assignCargo(b1, "Petroleum");
+        // Array of capacities
+        int[] capacities = {72, 56, 24, 80};
 
-        // Invalid case
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
-        assignCargo(b2, "Petroleum");
+        // Display original
+        System.out.println("\nOriginal Capacities:");
+        for (int c : capacities) {
+            System.out.print(c + " ");
+        }
 
-        System.out.println("UC15 runtime handling completed...");
+        // Bubble Sort (Ascending)
+        for (int i = 0; i < capacities.length - 1; i++) {
+            for (int j = 0; j < capacities.length - i - 1; j++) {
+                if (capacities[j] > capacities[j + 1]) {
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+
+        // Display sorted
+        System.out.println("\n\nSorted Capacities (Ascending):");
+        for (int c : capacities) {
+            System.out.print(c + " ");
+        }
+
+        System.out.println("\n\nUC16 sorting completed...");
     }
 }
