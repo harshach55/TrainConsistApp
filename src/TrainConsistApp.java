@@ -1,4 +1,4 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
 public class TrainConsistApp {
 
@@ -8,36 +8,29 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC4 Header
-        System.out.println("\nUC4 - Maintain Ordered Bogie Consist");
-        System.out.println("-------------------------------------");
+        // UC5 Header
+        System.out.println("\nUC5 - Preserve Insertion Order of Bogies");
+        System.out.println("-----------------------------------------");
 
-        // Create LinkedList
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // Create LinkedHashSet
+        LinkedHashSet<String> formation = new LinkedHashSet<>();
 
-        // Initial bogies
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        // Add bogies
+        formation.add("Engine");
+        formation.add("Sleeper");
+        formation.add("Cargo");
+        formation.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        // Attempt duplicate
+        formation.add("Sleeper");
 
-        // Insert Pantry Car at position 2
-        trainConsist.add(2, "Pantry Car");
+        // Display final formation
+        System.out.println("\nFinal Train Formation:");
+        System.out.println(formation);
 
-        System.out.println("\nAfter inserting 'Pantry Car' at position 2:");
-        System.out.println(trainConsist);
+        System.out.println("\nNote:");
+        System.out.println("LinkedHashSet preserves insertion order and removes duplicates automatically.");
 
-        // Remove first and last bogie
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        System.out.println("\nAfter removing first and last bogie:");
-        System.out.println(trainConsist);
-
-        System.out.println("\nUC4 ordered consist operations completed...");
+        System.out.println("\nUC5 formation setup completed...");
     }
 }
