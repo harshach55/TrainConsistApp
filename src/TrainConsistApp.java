@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class TrainConsistApp {
 
     public static void main(String[] args) {
@@ -6,38 +8,52 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC18 Header
-        System.out.println("\nUC18 - Linear Search for Bogie ID");
+        // UC19 Header
+        System.out.println("\nUC19 - Binary Search for Bogie ID");
         System.out.println("----------------------------------");
 
-        // Array of bogie IDs
-        String[] bogies = {"BG101", "BG205", "BG309", "BG412", "BG558"};
+        // Array of bogie IDs (unsorted initially)
+        String[] bogies = {"BG309", "BG101", "BG558", "BG205", "BG412"};
 
-        // Search key
-        String search = "BG309";
+        // Sort array (required for binary search)
+        Arrays.sort(bogies);
 
-        System.out.println("\nAvailable Bogie IDs:");
+        // Display sorted array
+        System.out.println("\nSorted Bogie IDs:");
         for (String b : bogies) {
             System.out.println(b);
         }
 
-        // Linear Search
+        // Search key
+        String key = "BG205";
+
+        // Binary Search
+        int low = 0;
+        int high = bogies.length - 1;
         boolean found = false;
 
-        for (String b : bogies) {
-            if (b.equals(search)) {
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            int result = key.compareTo(bogies[mid]);
+
+            if (result == 0) {
                 found = true;
                 break;
+            } else if (result > 0) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
             }
         }
 
         // Result
         if (found) {
-            System.out.println("\nBogie " + search + " found in train consist.");
+            System.out.println("\nBogie " + key + " found using Binary Search.");
         } else {
-            System.out.println("\nBogie " + search + " NOT found.");
+            System.out.println("\nBogie " + key + " NOT found.");
         }
 
-        System.out.println("\nUC18 search completed...");
+        System.out.println("\nUC19 search completed...");
     }
 }
