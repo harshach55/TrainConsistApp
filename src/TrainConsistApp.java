@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class TrainConsistApp {
 
     public static void main(String[] args) {
@@ -6,36 +8,24 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC16 Header
-        System.out.println("\nUC16 - Manual Sorting using Bubble Sort");
-        System.out.println("----------------------------------------");
+        // UC17 Header
+        System.out.println("\nUC17 - Sort Bogie Names using Arrays.sort()");
+        System.out.println("---------------------------------------------");
 
-        // Array of capacities
-        int[] capacities = {72, 56, 24, 80};
+        // Array of bogie names
+        String[] bogies = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
 
         // Display original
-        System.out.println("\nOriginal Capacities:");
-        for (int c : capacities) {
-            System.out.print(c + " ");
-        }
+        System.out.println("\nOriginal Bogie Names:");
+        System.out.println(Arrays.toString(bogies));
 
-        // Bubble Sort (Ascending)
-        for (int i = 0; i < capacities.length - 1; i++) {
-            for (int j = 0; j < capacities.length - i - 1; j++) {
-                if (capacities[j] > capacities[j + 1]) {
-                    int temp = capacities[j];
-                    capacities[j] = capacities[j + 1];
-                    capacities[j + 1] = temp;
-                }
-            }
-        }
+        // Sort using Arrays.sort()
+        Arrays.sort(bogies);
 
         // Display sorted
-        System.out.println("\n\nSorted Capacities (Ascending):");
-        for (int c : capacities) {
-            System.out.print(c + " ");
-        }
+        System.out.println("\nSorted Bogie Names (Alphabetical):");
+        System.out.println(Arrays.toString(bogies));
 
-        System.out.println("\n\nUC16 sorting completed...");
+        System.out.println("\nUC17 sorting completed...");
     }
 }
