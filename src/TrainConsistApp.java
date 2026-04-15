@@ -1,6 +1,17 @@
-import java.util.regex.*;
+import java.util.*;
 
 public class TrainConsistApp {
+
+    // GoodsBogie class
+    static class GoodsBogie {
+        String type;
+        String cargo;
+
+        GoodsBogie(String type, String cargo) {
+            this.type = type;
+            this.cargo = cargo;
+        }
+    }
 
     public static void main(String[] args) {
 
@@ -8,29 +19,39 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC11 Header
-        System.out.println("\nUC11 - Validate Train ID & Cargo Codes");
-        System.out.println("---------------------------------------");
+        // UC12 Header
+        System.out.println("\nUC12 - Safety Compliance Check for Goods Bogies");
+        System.out.println("------------------------------------------------");
 
-        // Sample inputs
-        String trainId = "TRN-1234";
-        String cargoCode = "PET-AB";
+        // Create list of goods bogies
+        List<GoodsBogie> goods = new ArrayList<>();
+        goods.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goods.add(new GoodsBogie("Box", "Coal"));
+        goods.add(new GoodsBogie("Cylindrical", "Coal")); // invalid
 
-        // Regex patterns
-        String trainPattern = "TRN-\\d{4}";
-        String cargoPattern = "PET-[A-Z]{2}";
+        // Display input
+        System.out.println("\nGoods Bogies in Train:");
+        for (GoodsBogie g : goods) {
+            System.out.println(g.type + " -> " + g.cargo);
+        }
 
-        // Validate Train ID
-        boolean isTrainValid = Pattern.matches(trainPattern, trainId);
+        // Safety rule:
+        // Cylindrical → only Petroleum allowed
+        boolean isSafe = goods.stream()
+                .allMatch(g ->
+                        !g.type.equals("Cylindrical") ||
+                                g.cargo.equals("Petroleum")
+                );
 
-        // Validate Cargo Code
-        boolean isCargoValid = Pattern.matches(cargoPattern, cargoCode);
+        // Display result
+        System.out.println("\nSafety Compliance Status: " + isSafe);
 
-        // Output results
-        System.out.println("\nValidation Results:");
-        System.out.println("Train ID Valid: " + isTrainValid);
-        System.out.println("Cargo Code Valid: " + isCargoValid);
+        if (isSafe) {
+            System.out.println("Train formation is SAFE");
+        } else {
+            System.out.println("Train formation is NOT SAFE");
+        }
 
-        System.out.println("\nUC11 validation completed...");
+        System.out.println("\nUC12 safety validation completed...");
     }
 }
