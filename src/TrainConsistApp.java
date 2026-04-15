@@ -1,23 +1,38 @@
 public class TrainConsistApp {
 
-    // Custom Exception
-    static class InvalidCapacityException extends Exception {
-        public InvalidCapacityException(String message) {
+    // Custom Runtime Exception
+    static class CargoSafetyException extends RuntimeException {
+        public CargoSafetyException(String message) {
             super(message);
         }
     }
 
-    // PassengerBogie class
-    static class PassengerBogie {
-        String name;
-        int capacity;
+    // GoodsBogie class
+    static class GoodsBogie {
+        String shape;
+        String cargo;
 
-        PassengerBogie(String name, int capacity) throws InvalidCapacityException {
-            if (capacity <= 0) {
-                throw new InvalidCapacityException("Capacity must be greater than zero");
+        GoodsBogie(String shape) {
+            this.shape = shape;
+        }
+    }
+
+    // Assignment method
+    static void assignCargo(GoodsBogie bogie, String cargo) {
+        try {
+            // Rule: Rectangular cannot carry Petroleum
+            if (bogie.shape.equals("Rectangular") && cargo.equals("Petroleum")) {
+                throw new CargoSafetyException("Unsafe cargo assignment!");
             }
-            this.name = name;
-            this.capacity = capacity;
+
+            bogie.cargo = cargo;
+            System.out.println("Cargo assigned successfully -> " + cargo);
+
+        } catch (CargoSafetyException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } finally {
+            System.out.println("Cargo validation completed for " + bogie.shape + " bogie\n");
         }
     }
 
@@ -27,23 +42,18 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC14 Header
-        System.out.println("\nUC14 - Handle Invalid Bogie Capacity");
-        System.out.println("--------------------------------------");
+        // UC15 Header
+        System.out.println("\nUC15 - Safe Cargo Assignment");
+        System.out.println("-----------------------------");
 
-        try {
-            // Valid bogie
-            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
-            System.out.println("\nCreated Bogie: " + b1.name + " -> " + b1.capacity);
+        // Valid case
+        GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        assignCargo(b1, "Petroleum");
 
-            // Invalid bogie
-            PassengerBogie b2 = new PassengerBogie("AC Chair", 0);
-            System.out.println("Created Bogie: " + b2.name + " -> " + b2.capacity);
+        // Invalid case
+        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        assignCargo(b2, "Petroleum");
 
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        System.out.println("\nUC14 exception handling completed...");
+        System.out.println("UC15 runtime handling completed...");
     }
 }
