@@ -1,8 +1,9 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class TrainConsistApp {
 
-    // Inner class for Bogie
+    // Reusing Bogie class from UC7
     static class Bogie {
         String name;
         int capacity;
@@ -19,34 +20,34 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC7 Header
-        System.out.println("\nUC7 - Sort Bogies by Capacity (Comparator)");
-        System.out.println("-------------------------------------------");
+        // UC8 Header
+        System.out.println("\nUC8 - Filter Passenger Bogies Using Streams");
+        System.out.println("--------------------------------------------");
 
-        // Create list
+        // Create list (same as UC7)
         List<Bogie> bogies = new ArrayList<>();
-
-        // Add bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
         bogies.add(new Bogie("General", 90));
 
-        // Before sorting
-        System.out.println("\nBefore Sorting:");
+        // Display all bogies
+        System.out.println("\nAll Bogies:");
         for (Bogie b : bogies) {
             System.out.println(b.name + " -> " + b.capacity);
         }
 
-        // Sort using Comparator (ascending)
-        Collections.sort(bogies, Comparator.comparingInt(b -> b.capacity));
+        // Filter (capacity > 60)
+        List<Bogie> filtered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        // After sorting
-        System.out.println("\nAfter Sorting by Capacity:");
-        for (Bogie b : bogies) {
+        // Display filtered bogies
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        for (Bogie b : filtered) {
             System.out.println(b.name + " -> " + b.capacity);
         }
 
-        System.out.println("\nUC7 sorting completed...");
+        System.out.println("\nUC8 filtering completed...");
     }
 }
