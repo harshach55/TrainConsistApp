@@ -1,4 +1,4 @@
-import java.util.HashSet;
+import java.util.LinkedList;
 
 public class TrainConsistApp {
 
@@ -8,28 +8,36 @@ public class TrainConsistApp {
         System.out.println("   Train Consist Management App   ");
         System.out.println("==================================");
 
-        // UC3 Header
-        System.out.println("\nUC3 - Track Unique Bogie IDs");
-        System.out.println("-----------------------------");
+        // UC4 Header
+        System.out.println("\nUC4 - Maintain Ordered Bogie Consist");
+        System.out.println("-------------------------------------");
 
-        // Create HashSet for bogie IDs
-        HashSet<String> bogies = new HashSet<>();
+        // Create LinkedList
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // Add bogie IDs (with duplicates intentionally)
-        bogies.add("BG101");
-        bogies.add("BG102");
-        bogies.add("BG103");
-        bogies.add("BG101"); // duplicate
-        bogies.add("BG102"); // duplicate
-        bogies.add("BG104");
+        // Initial bogies
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        // Display result
-        System.out.println("\nBogie IDs After Insertion:");
-        System.out.println(bogies);
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(trainConsist);
 
-        System.out.println("\nNote:");
-        System.out.println("Duplicates are automatically ignored by HashSet.");
+        // Insert Pantry Car at position 2
+        trainConsist.add(2, "Pantry Car");
 
-        System.out.println("\nUC3 uniqueness validation completed...");
+        System.out.println("\nAfter inserting 'Pantry Car' at position 2:");
+        System.out.println(trainConsist);
+
+        // Remove first and last bogie
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
+
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(trainConsist);
+
+        System.out.println("\nUC4 ordered consist operations completed...");
     }
 }
